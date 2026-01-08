@@ -5,7 +5,7 @@ import ProfileDark from "./../assets/profileDark.jpg"
 import ProfileLight from "./../assets/profileLight.jpeg"
 
 function AboutMe() {
-    const {theme} = useContext(ThemeContext);
+    const { theme } = useContext(ThemeContext);
 
     return (
         <section
@@ -24,9 +24,8 @@ function AboutMe() {
                         repeat: Infinity,
                         ease: "easeInOut"
                     }}
-                    className={`absolute top-20 right-10 w-72 h-72 rounded-full blur-3xl opacity-10 ${
-                        theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
-                    }`}
+                    className={`absolute top-20 right-10 w-72 h-72 rounded-full blur-3xl opacity-10 ${theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
+                        }`}
                 />
                 <motion.div
                     animate={{
@@ -38,9 +37,8 @@ function AboutMe() {
                         repeat: Infinity,
                         ease: "easeInOut"
                     }}
-                    className={`absolute bottom-20 left-10 w-96 h-96 rounded-full blur-3xl opacity-10 ${
-                        theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
-                    }`}
+                    className={`absolute bottom-20 left-10 w-96 h-96 rounded-full blur-3xl opacity-10 ${theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
+                        }`}
                 />
             </div>
 
@@ -61,9 +59,8 @@ function AboutMe() {
                         >
                             {/* Decorative border effect */}
                             <motion.div
-                                className={`absolute -inset-4 rounded-3xl opacity-50 blur-xl ${
-                                    theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
-                                }`}
+                                className={`absolute -inset-4 rounded-3xl opacity-50 blur-xl ${theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
+                                    }`}
                                 animate={{
                                     opacity: [0.3, 0.6, 0.3],
                                 }}
@@ -73,13 +70,12 @@ function AboutMe() {
                                     ease: "easeInOut"
                                 }}
                             />
-                            
+
                             {/* Image container */}
-                            <div className={`relative w-80 h-80 md:w-96 md:h-96 rounded-3xl overflow-hidden border-2 ${
-                                theme === "dark"
+                            <div className={`relative w-80 h-80 md:w-96 md:h-96 rounded-3xl overflow-hidden border-2 ${theme === "dark"
                                     ? "border-[#b8f2e6]/30 bg-[#1c1c1c]"
                                     : "border-[#aed9e0]/50 bg-white"
-                            }`}>
+                                }`}>
                                 <motion.img
                                     src={theme === "dark" ? ProfileDark : ProfileLight}
                                     alt="Profile"
@@ -89,14 +85,13 @@ function AboutMe() {
                                     viewport={{ once: true }}
                                     transition={{ duration: 0.8 }}
                                 />
-                                
+
                                 {/* Overlay gradient on hover */}
                                 <motion.div
-                                    className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
-                                        theme === "dark"
+                                    className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${theme === "dark"
                                             ? "bg-gradient-to-t from-[#b8f2e6]/20 to-transparent"
                                             : "bg-gradient-to-t from-[#aed9e0]/30 to-transparent"
-                                    }`}
+                                        }`}
                                 />
                             </div>
 
@@ -110,9 +105,8 @@ function AboutMe() {
                                     repeat: Infinity,
                                     ease: "easeInOut"
                                 }}
-                                className={`absolute -top-4 -right-4 w-24 h-24 rounded-full border-4 opacity-40 ${
-                                    theme === "dark" ? "border-[#b8f2e6]" : "border-[#aed9e0]"
-                                }`}
+                                className={`absolute -top-4 -right-4 w-24 h-24 rounded-full border-4 opacity-40 ${theme === "dark" ? "border-[#b8f2e6]" : "border-[#aed9e0]"
+                                    }`}
                             />
                             <motion.div
                                 animate={{
@@ -124,9 +118,8 @@ function AboutMe() {
                                     ease: "easeInOut",
                                     delay: 0.5
                                 }}
-                                className={`absolute -bottom-6 -left-6 w-32 h-32 rounded-full border-4 opacity-30 ${
-                                    theme === "dark" ? "border-[#b8f2e6]" : "border-[#aed9e0]"
-                                }`}
+                                className={`absolute -bottom-6 -left-6 w-32 h-32 rounded-full border-4 opacity-30 ${theme === "dark" ? "border-[#b8f2e6]" : "border-[#aed9e0]"
+                                    }`}
                             />
                         </motion.div>
                     </motion.div>
@@ -147,21 +140,19 @@ function AboutMe() {
                             className="text-center mb-16"
                         >
                             <motion.h2
-                                className={`text-5xl md:text-6xl font-bold mb-6 ${
-                                    theme === "dark" ? "text-[#b8f2e6]" : "text-[#5e6472]"
-                                }`}
+                                className={`text-5xl md:text-6xl font-bold mb-6 ${theme === "dark" ? "text-[#b8f2e6]" : "text-[#5e6472]"
+                                    }`}
                             >
                                 About Me
                             </motion.h2>
-                            
+
                             <motion.div
                                 initial={{ width: 0 }}
                                 whileInView={{ width: "6rem" }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.8, delay: 0.5 }}
-                                className={`h-1.5 rounded-full mx-auto mb-8 ${
-                                    theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
-                                }`}
+                                className={`h-1.5 rounded-full mx-auto mb-8 ${theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
+                                    }`}
                             />
                         </motion.div>
 
@@ -170,19 +161,18 @@ function AboutMe() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.5 }}
-                            className={`space-y-6 text-lg leading-relaxed ${
-                                theme === "dark" ? "text-[#aed9e0]" : "text-[#5e6472]"
-                            }`}
+                            className={`space-y-6 text-lg leading-relaxed ${theme === "dark" ? "text-[#aed9e0]" : "text-[#5e6472]"
+                                }`}
                         >
                             <p className="text-xl md:text-2xl font-light">
-                                I'm a passionate developer with a knack for building clean, efficient, and user-friendly applications.
-                            </p>
-                            
-                            <p className="text-base md:text-lg opacity-90">
-                                I love exploring new technologies and solving complex problems with creative solutions.
+                                I'm a Production Engineering student at Jadavpur University and a passionate developer with a knack for building clean, efficient, and user-friendly applications.
                             </p>
 
-                            
+                            <p className="text-base md:text-lg opacity-90">
+                                Smart India Hackathon 2025 Finalist | JEE Advanced Qualified | From cross-platform apps with Flutter to LLVM obfuscation tools in C++, I love exploring new technologies and solving complex problems with creative solutions.
+                            </p>
+
+
                         </motion.div>
                     </motion.div>
                 </div>

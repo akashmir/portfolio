@@ -5,28 +5,49 @@ import { ThemeContext } from '../App';
 
 function Projects() {
     const { theme } = useContext(ThemeContext);
-    
+
     const projects = [
         {
-            title: 'Budget Buddy',
-            description: 'Developed a responsive personal finance web application that enables users to set monthly budgets, track categorized expenses, and monitor spending in real time.',
-            tags: ['HTML5', 'CSS3', 'JavaScript'],
-            link: 'https://my-budget-buddy-app.netlify.app/', 
-            github: 'https://github.com/A23droid/budget-buddy' 
+            title: 'LLVM Obfuscator',
+            description: 'Cross-platform desktop application for code obfuscation using C# and Avalonia UI. Features Control Flow Flattening, Bogus Code Insertion, String Encryption, and Polymorphic engine built with C++17.',
+            tags: ['C#', 'C++17', 'Avalonia UI', 'LLVM'],
+            link: 'https://github.com/akashmir',
+            github: 'https://github.com/akashmir'
         },
         {
-            title: 'Quick Talk',
-            description: 'A sleek, responsive real-time chat app built with React and TailwindCSS. Supports light/dark themes, smooth animations, and keyboard shortcuts.',
-            tags: ['React', 'TailwindCSS'],
-            link: 'https://quick-talk-red.vercel.app/', 
-            github: 'https://github.com/A23droid/quick-talk'
+            title: 'Harvest App',
+            description: 'Full-stack cross-platform mobile app using Flutter and Dart for crop recommendation with 95% accuracy. Integrated ML models and YOLOv8 for plant disease detection, deployed on GCP.',
+            tags: ['Flutter', 'Dart', 'Firebase', 'GCP', 'Docker'],
+            link: 'https://github.com/akashmir/harvesh-app',
+            github: 'https://github.com/akashmir/harvesh-app'
         },
         {
-            title: 'The LogBook',
-            description: 'Built a developer-focused blog featuring dynamic routing, tag-based filtering, and Markdown-driven content. Implemented a consistent dark-theme UI and deployed the production build on Vercel.',
-            tags: ['Astro', 'React', 'TailwindCSS'],
-            link: 'https://the-logbook-seven.vercel.app/',
-            github: 'https://github.com/A23droid/the-logbook'
+            title: 'Banking Program',
+            description: 'A comprehensive banking system application built with C++ featuring account management, transactions, and secure data handling.',
+            tags: ['C++', 'OOP'],
+            link: 'https://github.com/akashmir/banking-program',
+            github: 'https://github.com/akashmir/banking-program'
+        },
+        {
+            title: 'Tic Tac Toe',
+            description: 'Classic Tic Tac Toe game implementation with an intelligent AI opponent, built using C++ with clean architecture.',
+            tags: ['C++', 'Game Dev'],
+            link: 'https://github.com/akashmir/tic-tac-toe',
+            github: 'https://github.com/akashmir/tic-tac-toe'
+        },
+        {
+            title: 'Affirmation App',
+            description: 'Android application built with Kotlin providing daily affirmations and positive messages to users with a clean Material Design UI.',
+            tags: ['Kotlin', 'Android', 'Material UI'],
+            link: 'https://github.com/akashmir/AffirmationApp',
+            github: 'https://github.com/akashmir/AffirmationApp'
+        },
+        {
+            title: 'Tip Calculator',
+            description: 'Modern Android app for calculating tips with customizable percentages and split bill functionality, built with Kotlin.',
+            tags: ['Kotlin', 'Android'],
+            link: 'https://github.com/akashmir/Tip-Calculator',
+            github: 'https://github.com/akashmir/Tip-Calculator'
         }
     ];
 
@@ -59,9 +80,8 @@ function Projects() {
                         repeat: Infinity,
                         ease: "easeInOut"
                     }}
-                    className={`absolute top-40 right-20 w-96 h-96 rounded-full blur-3xl opacity-10 ${
-                        theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
-                    }`}
+                    className={`absolute top-40 right-20 w-96 h-96 rounded-full blur-3xl opacity-10 ${theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
+                        }`}
                 />
                 <motion.div
                     animate={{
@@ -74,9 +94,8 @@ function Projects() {
                         repeat: Infinity,
                         ease: "easeInOut"
                     }}
-                    className={`absolute bottom-40 left-20 w-80 h-80 rounded-full blur-3xl opacity-10 ${
-                        theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
-                    }`}
+                    className={`absolute bottom-40 left-20 w-80 h-80 rounded-full blur-3xl opacity-10 ${theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
+                        }`}
                 />
             </div>
 
@@ -90,9 +109,8 @@ function Projects() {
                     className="text-center mb-16"
                 >
                     <motion.h2
-                        className={`text-5xl md:text-6xl font-bold mb-4 ${
-                            theme === "dark" ? "text-[#b8f2e6]" : "text-[#5e6472]"
-                        }`}
+                        className={`text-5xl md:text-6xl font-bold mb-4 ${theme === "dark" ? "text-[#b8f2e6]" : "text-[#5e6472]"
+                            }`}
                     >
                         Projects
                     </motion.h2>
@@ -101,20 +119,18 @@ function Projects() {
                         whileInView={{ width: "6rem" }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: 0.3 }}
-                        className={`h-1 mx-auto rounded-full mb-6 ${
-                            theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
-                        }`}
+                        className={`h-1 mx-auto rounded-full mb-6 ${theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
+                            }`}
                     />
                     <motion.p
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.5 }}
-                        className={`text-lg max-w-2xl mx-auto ${
-                            theme === "dark" ? "text-[#aed9e0]" : "text-[#5e6472]"
-                        } opacity-90`}
+                        className={`text-lg max-w-2xl mx-auto ${theme === "dark" ? "text-[#aed9e0]" : "text-[#5e6472]"
+                            } opacity-90`}
                     >
-                        Here are some of my recent projects that showcase my skills and passion for web development
+                        Here are some of my recent projects showcasing my skills in full-stack development, mobile apps, and system programming
                     </motion.p>
                 </motion.div>
 
@@ -140,16 +156,15 @@ function Projects() {
                     className="text-center mt-16"
                 >
                     <motion.a
-                        href="https://github.com/A23droid"
+                        href="https://github.com/akashmir"
                         target="_blank"
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.05, y: -2 }}
                         whileTap={{ scale: 0.95 }}
-                        className={`inline-flex items-center gap-3 px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 ${
-                            theme === "dark"
+                        className={`inline-flex items-center gap-3 px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 ${theme === "dark"
                                 ? "bg-[#b8f2e6]/10 text-[#b8f2e6] border-2 border-[#b8f2e6]/30 hover:bg-[#b8f2e6]/20 hover:border-[#b8f2e6]/50"
                                 : "bg-[#aed9e0]/20 text-[#5e6472] border-2 border-[#aed9e0]/40 hover:bg-[#aed9e0]/30 hover:border-[#aed9e0]/60"
-                        }`}
+                            }`}
                     >
                         <span>View More Projects</span>
                         <motion.svg

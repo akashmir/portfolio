@@ -6,7 +6,10 @@ import './index.css'
 import App from './App.jsx'
 import SplashLoader from './../src/components/SplashLoader.jsx'
 
-ReactGA.initialize(import.meta.env.VITE_GA_MEASUREMENT_ID);
+// Only initialize GA if measurement ID is provided
+if (import.meta.env.VITE_GA_MEASUREMENT_ID) {
+  ReactGA.initialize(import.meta.env.VITE_GA_MEASUREMENT_ID);
+}
 
 function Root() {
   const [isLoading, setIsLoading] = useState(true);

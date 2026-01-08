@@ -13,9 +13,9 @@ function Hero() {
       action: "View",
       label: "Resume PDF",
     });
-    
+
     window.open(
-      "https://drive.google.com/file/d/1b7_xr5SbCWuRyOd_We0x1UAxb0btyLfl/view?usp=sharing",
+      "/akash-cv3.pdf",
       "_blank",
       "noopener,noreferrer"
     );
@@ -23,21 +23,20 @@ function Hero() {
 
   const handleContactScroll = (e) => {
     e.preventDefault();
-    document.getElementById('contact')?.scrollIntoView({ 
+    document.getElementById('contact')?.scrollIntoView({
       behavior: 'smooth',
       block: 'start'
     });
   };
 
   // Memoize name letters to prevent re-computation
-  const nameLetters = useMemo(() => "Aditya Pillai".split(""), []);
+  const nameLetters = useMemo(() => "Akash Bashir Mir".split(""), []);
 
   return (
     <section
       id="home"
-      className={`min-h-screen flex items-center justify-center px-6 py-20 relative overflow-hidden ${
-        theme === "dark" ? "bg-[#1c1c1c]" : "bg-[#fafafa]"
-      }`}
+      className={`min-h-screen flex items-center justify-center px-6 py-20 relative overflow-hidden ${theme === "dark" ? "bg-[#1c1c1c]" : "bg-[#fafafa]"
+        }`}
     >
       {/* Optimized background blobs - reduced opacity for performance */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -52,9 +51,8 @@ function Hero() {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className={`absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-[0.15] ${
-            theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
-          }`}
+          className={`absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-[0.15] ${theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
+            }`}
         />
         <motion.div
           animate={{
@@ -67,9 +65,8 @@ function Hero() {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className={`absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-3xl opacity-[0.15] ${
-            theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
-          }`}
+          className={`absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-3xl opacity-[0.15] ${theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
+            }`}
         />
       </div>
 
@@ -85,9 +82,8 @@ function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className={`text-base md:text-lg mb-6 font-medium tracking-wide ${
-            theme === "dark" ? "text-[#aed9e0]/70" : "text-[#5e6472]/60"
-          }`}
+          className={`text-base md:text-lg mb-6 font-medium tracking-wide ${theme === "dark" ? "text-[#aed9e0]/70" : "text-[#5e6472]/60"
+            }`}
         >
           Hello! I'm
         </motion.div>
@@ -99,9 +95,8 @@ function Hero() {
           transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="relative inline-block group/name mb-8 cursor-default"
         >
-          <span className={`text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight ${
-            theme === "dark" ? "text-[#b8f2e6]" : "text-[#5e6472]"
-          }`}>
+          <span className={`text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight ${theme === "dark" ? "text-[#b8f2e6]" : "text-[#5e6472]"
+            }`}>
             {nameLetters.map((char, i) => (
               <motion.span
                 key={`${char}-${i}`}
@@ -117,14 +112,13 @@ function Hero() {
               </motion.span>
             ))}
           </span>
-          
+
           {/* Center-spreading underline */}
           <motion.div
-            className={`absolute -bottom-2 left-1/2 h-1 rounded-full ${
-              theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
-            }`}
+            className={`absolute -bottom-2 left-1/2 h-1 rounded-full ${theme === "dark" ? "bg-[#b8f2e6]" : "bg-[#aed9e0]"
+              }`}
             initial={{ width: 0, x: 0 }}
-            whileHover={{ 
+            whileHover={{
               width: "100%",
               x: "-50%",
               transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
@@ -138,11 +132,10 @@ function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className={`text-xl md:text-2xl lg:text-3xl mb-10 font-light leading-relaxed ${
-            theme === "dark" ? "text-[#aed9e0]/90" : "text-[#5e6472]/80"
-          }`}
+          className={`text-xl md:text-2xl lg:text-3xl mb-10 font-light leading-relaxed ${theme === "dark" ? "text-[#aed9e0]/90" : "text-[#5e6472]/80"
+            }`}
         >
-          Full-Stack Developer & Creative Thinker
+          Full-Stack Developer & Problem Solver
         </motion.p>
 
         {/* Decorative line */}
@@ -150,9 +143,8 @@ function Hero() {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.8, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className={`h-1 w-48 mx-auto rounded-full mb-12 ${
-            theme === "dark" ? "bg-[#b8f2e6]/50" : "bg-[#aed9e0]/60"
-          }`}
+          className={`h-1 w-48 mx-auto rounded-full mb-12 ${theme === "dark" ? "bg-[#b8f2e6]/50" : "bg-[#aed9e0]/60"
+            }`}
         />
 
         {/* CTA Buttons - Optimized layout */}
@@ -171,8 +163,8 @@ function Hero() {
             className={`
               group relative px-8 py-4 rounded-2xl font-semibold text-base md:text-lg
               transition-all duration-300 overflow-hidden
-              ${theme === "dark" 
-                ? "bg-[#b8f2e6] text-[#1c1c1c]" 
+              ${theme === "dark"
+                ? "bg-[#b8f2e6] text-[#1c1c1c]"
                 : "bg-[#aed9e0] text-[#5e6472]"
               }
               shadow-lg hover:shadow-2xl
@@ -200,7 +192,7 @@ function Hero() {
                 repeatDelay: 2
               }}
             />
-            
+
             <span className="relative z-10 flex items-center gap-2.5">
               <FileText size={20} className="flex-shrink-0" />
               View Resume

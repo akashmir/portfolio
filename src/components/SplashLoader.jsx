@@ -1,55 +1,29 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { CSSPlugin } from 'gsap/CSSPlugin';
-import SignatureSVG from '../assets/AP.svg?react';
 
 // Register CSSPlugin
 gsap.registerPlugin(CSSPlugin);
 
 const SplashLoader = ({ onAnimationComplete }) => {
-  const svgRef = useRef(null);
   const containerRef = useRef(null);
+  const textRef = useRef(null);
   const [isMounted, setIsMounted] = useState(true);
 
   useEffect(() => {
-    const svgElement = svgRef.current;
     const container = containerRef.current;
-    
-    if (!svgElement || !container) return;
+    const textElement = textRef.current;
 
-    // Select all stroke-based elements
-    const paths = svgElement.querySelectorAll('path, line, polyline, circle, ellipse');
+    if (!container || !textElement) return;
 
-    if (paths.length === 0) return;
+    // Get all letter spans
+    const letters = textElement.querySelectorAll('.letter');
 
-    // Initialize paths
-    paths.forEach((path) => {
-      const length = path.getTotalLength?.();
-      if (isNaN(length) || !length) return;
-
-      // Clear inline attributes
-      path.removeAttribute('fill');
-      path.removeAttribute('stroke');
-      path.removeAttribute('stroke-width');
-      path.removeAttribute('stroke-dasharray');
-      path.removeAttribute('stroke-dashoffset');
-
-      // Set initial state
-      gsap.set(path, {
-        strokeDasharray: length,
-        strokeDashoffset: length,
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
-        fill: 'none',
-        stroke: '#b8f2e6',
-        strokeWidth: 1,
-      });
-    });
-
-    // Remove fill from groups
-    svgElement.querySelectorAll('g').forEach((g) => {
-      g.removeAttribute('fill');
-      g.style.fill = 'none';
+    // Set initial state for letters
+    gsap.set(letters, {
+      opacity: 0,
+      y: 50,
+      rotateX: -90,
     });
 
     // Create main timeline
@@ -68,24 +42,26 @@ const SplashLoader = ({ onAnimationComplete }) => {
       },
     });
 
-    // Signature draw animation
-    tl.to(paths, {
-      strokeDashoffset: 0,
-      duration: 2.5,
-      ease: 'power2.inOut',
+    // Letter animation - draw effect
+    tl.to(letters, {
+      opacity: 1,
+      y: 0,
+      rotateX: 0,
+      duration: 0.6,
+      ease: 'back.out(1.7)',
       stagger: {
         each: 0.15,
         ease: 'power1.inOut'
       },
     })
-    // Add a subtle glow effect
-    .to(paths, {
-      filter: 'drop-shadow(0 0 8px rgba(184, 242, 230, 0.6))',
-      duration: 0.4,
-      ease: 'power2.out',
-    }, '-=0.5')
-    // Hold for a moment
-    .to({}, { duration: 0.8 });
+      // Add stroke animation
+      .to(letters, {
+        textShadow: '0 0 20px rgba(184, 242, 230, 0.8), 0 0 40px rgba(184, 242, 230, 0.4)',
+        duration: 0.4,
+        ease: 'power2.out',
+      }, '-=0.3')
+      // Hold for a moment
+      .to({}, { duration: 0.8 });
 
     return () => {
       tl.kill();
@@ -93,6 +69,8 @@ const SplashLoader = ({ onAnimationComplete }) => {
   }, [onAnimationComplete]);
 
   if (!isMounted) return null;
+
+  const name = "AKASH";
 
   return (
     <div
@@ -126,18 +104,34 @@ const SplashLoader = ({ onAnimationComplete }) => {
         }}
       />
 
-      <SignatureSVG
-        ref={svgRef}
+      <div
+        ref={textRef}
         style={{
-          width: '320px',
-          height: 'auto',
-          stroke: '#b8f2e6',
-          fill: 'none',
-          strokeWidth: 1,
+          display: 'flex',
+          gap: '8px',
+          perspective: '1000px',
           position: 'relative',
           zIndex: 1,
         }}
-      />
+      >
+        {name.split('').map((letter, index) => (
+          <span
+            key={index}
+            className="letter"
+            style={{
+              fontSize: '80px',
+              fontWeight: 'bold',
+              fontFamily: "'Inter', 'Segoe UI', sans-serif",
+              color: '#b8f2e6',
+              display: 'inline-block',
+              transformStyle: 'preserve-3d',
+              letterSpacing: '4px',
+            }}
+          >
+            {letter}
+          </span>
+        ))}
+      </div>
 
       <style>{`
         @keyframes pulse {
